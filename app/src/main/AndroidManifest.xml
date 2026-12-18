@@ -27,6 +27,6 @@
 
         <property
             android:name="com.google.wear.watchface.format.publisher"
-            android:value="wayfinder-ultra-black-wff-1.0" />
+            android:value="wayfinder-ultra-black-wff-2.0" />
     </application>
 </manifest>

@@ -12,8 +12,8 @@ android {
         // WFF format version 2 (GOAL_PROGRESS type, WEATHER.* sources) requires Wear OS 5+.
         minSdk = 34
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
     }
 
     buildTypes {

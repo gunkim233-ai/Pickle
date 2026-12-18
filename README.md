@@ -1,8 +1,15 @@
-# ⌚ Wayfinder Ultra Black — 갤럭시 워치 울트라용 Watch Face Format 시계판
+# ⌚ Wayfinder Ultra Black **v2** — 갤럭시 워치 울트라용 Watch Face Format 시계판
 
 Apple Watch Ultra **Wayfinder(웨이파인더)** 의 나침반·눈금 다이얼 감성을 **올블랙 + 애플 울트라 인터내셔널 오렌지 + 화이트**로 재해석한
 480×480 원형 Wear OS용 **Google Watch Face Format (WFF v2)** 시계판입니다.
 Java/Kotlin 코드 없이 리소스(XML + PNG)만으로 동작하는 정식 WFF APK 구조입니다.
+
+> **v2 리디자인 요약** — 실물 Wayfinder 사진과 비교 피드백("좀 다른것 같은디", "시침 분침 초침도 색갈이 다르고")을 반영했습니다.
+> 1. **진짜 Wayfinder 이중 나침반 베젤**: 반경 **138~168px** 에 두툼한 오렌지 나침반 링 + **180개 촘촘한 방위 눈금(2° 간격)** + 회전 배치 방위 숫자(`30 · 60 · E · 120 · 150 · S · 210 · 240 · W · 300 · 330 · N`) + 상단 오렌지 삼각형 마커.
+> 2. **바깥 4모서리 위젯을 링 바깥쪽으로 이동**: slot 4~7 이 반경 `173~231px` 코너(10·2·8·4시)에 배치됨 (`중심거리+반지름 ≤ 232px`, `내곽 ≥ 170px`).
+> 3. **안쪽 다이얼(r < 136px) 콤팩트 구성**: 12시 아래 디지털 `HH:MM` + 가운데 3개 원형 슬롯(r=32, `중심거리+반지름 ≤ 134px`).
+> 4. **바늘 분리**: 시침·분침 = 흰색 굵은 아웃라인 + 어두운 반투명 **스켈레톤(hollow)** 인레이 / 초침 = 선명한 오렌지 `#FF5A1F` 얇은 바늘 + 허브 점.
+> 5. **나이트 모드**: 동일 형상을 크림슨 레드 `#FF3B30` 톤으로 (`bezel_ring_night.png`, `hand_*_night.png`, `hand_second_night.png`).
 
 | 항목 | 값 |
 |---|---|
@@ -11,6 +18,7 @@ Java/Kotlin 코드 없이 리소스(XML + PNG)만으로 동작하는 정식 WFF 
 | Watch Face Format | **버전 2** (`com.google.wear.watchface.format.version = 2`) |
 | minSdk / targetSdk / compileSdk | 34 / 34 / 34 |
 | 패키지 | `com.exup.wayfinder` |
+| 버전 | versionCode **2** / versionName **2.0** (v2 리디자인) |
 | AGP / Gradle | 8.7.3 / 8.9 (wrapper 포함) |
 | APK 이름(워치 목록) | **Wayfinder Ultra Black** |
 
@@ -26,25 +34,23 @@ Java/Kotlin 코드 없이 리소스(XML + PNG)만으로 동작하는 정식 WFF 
 ## 1. 화면 구성 한눈에 보기
 
 ```
-                        12시 ▲ (오렌지 삼각형 마커)
-                 ┌──────────────────────────────────┐
-                 │   ╲  베젤 방위 눈금 (흰/오렌지)  ╱   │  r 214.5~237
-                 │  ╭──────────────────────────────╮  │  ← 강조 색 링 r=207
-                 │  │  [slot4]        [slot5]      │  │  64×64 코너 슬롯 4개
-                 │  │   SAT 19          18°        │  │
-                 │  │        ┌───────────┐         │  │
-                 │  │        │  10:08    │         │  │  ← 디지털 HH:MM (x=160,y=124,160×56)
-                 │  │        └───┬───┬───┘         │  │
-                 │  │ [slot1]  ╲  │  ╱   [slot3]    │  │  74×74 가운데 3개
-                 │  │  (좌측)    ╲│╱     (우측)     │  │
-                 │  │            ╳  (아날로그 침)   │  │
-                 │  │           ╱│╲                 │  │
-                 │  │        [slot2]                │  │
-                 │  │        (중앙 하단)             │  │
-                 │  │  [slot6]        [slot7]      │  │  64×64 코너 슬롯 4개
-                 │  │   6,240           86%        │  │
-                 │  ╰──────────────────────────────╯  │
-                 └──────────────────────────────────┘
+                     ▼ (상단 오렌지 삼각형 마커)
+   [slot4] 10시                           2시 [slot5]   ← r 173~231 바깥 코너 58×58
+       ╭────────────── 138~168 베젤 존 ──────────────╮
+       │  ▓▓ 두툼한 오렌지 나침반 링 138.5~146 ▓▓      │
+       │   N · 30 · 60 · E · 120 · 150 · S · 210 ·  │  ← 방위 숫자 r≈152 (회전 배치)
+       │   240 · W · 300 · 330  + 180개 미세 눈금    │  ← 눈금 r 156~167, 프레임 r=167.4
+       │  ╭─────────── 안쪽 다이얼 r < 136 ─────────╮  │  ← 강조 헤어라인 링 r=136
+       │  │              10:08  (Bold 40)         │  │  ← 디지털 HH:MM (y=140)
+       │  │                ────                    │  │     밑줄 장식 y=165
+       │  │  [slot1]      ╲   ╱      [slot3]      │  │  ← 64×64 가운데 3개 (r=32)
+       │  │  (버즈)        ╳ (스켈레톤 침)  (톡)   │  │     중심거리+반지름 = 133
+       │  │               ╱│╲                     │  │
+       │  │             [slot2]                   │  │
+       │  │             (뮤직)                    │  │
+       │  ╰───────────────────────────────────────╯  │
+       ╰───────────────────────────────────────────────╯
+   [slot6] 8시                            4시 [slot7]
 ```
 
 ### 컬러 & 저조도(나이트) 모드 — 워치 `꾸미기`에서 설정
@@ -55,32 +61,34 @@ Java/Kotlin 코드 없이 리소스(XML + PNG)만으로 동작하는 정식 WFF 
 | **저조도 나이트 모드** (`BooleanConfiguration`) | `night_mode` | 기본 `FALSE` · 켜면 화면 전체(오렌지·화이트 요소, 베젤 눈금, 글자, 게이지, 손목침)가 **크림슨 레드 `#FF3B30` / `#D92B22`** 로 전환되고 베젤 이미지도 `bezel_ring_night.png` 로 교체 |
 
 나이트 모드는 `<Condition>` 분기(`[CONFIGURATION.night_mode] == "TRUE"`)로 색 팔레트가 통째로 바뀌는 방식입니다.
-강조 색상은 모든 PartDraw/텍스트/틴트에서 `[CONFIGURATION.accent_color]` 를 직접 참조하므로 4가지 색이 즉시 반영됩니다.
+강조 색상은 액센트 링·밑줄·컴플리케이션 강조(게이지·아이콘·`+`) 에 반영됩니다. (초침은 Wayfinder 디자인대로 주간 `#FF5A1F` / 나이트 `#FF3B30` 고정)
 
 ### 시계 표시 — 아날로그 + 디지털 동시 + AOD
 
-- **아날로그 (`AnalogClock`)**: 굵은 **화이트 아웃라인 시침·분침**(`hand_hour.png`, `hand_minute.png`, 나이트용 `hand_hour_night.png`, `hand_minute_night.png`) + **얇은 오렌지 초침**(흰 실루엣 `hand_second.png` 를 강조 색으로 틴트, `<Sweep frequency="SYNC_TO_DEVICE"/>` 스윕).
-- **디지털 시간**: 12시 아래 중앙(x=160, y=124, 160×56)에 `HH:MM` (Bold 46px). `[IS_24_HOUR_MODE]` 로 자동 분기 —
+- **아날로그 (`AnalogClock`) — v2 스켈레톤 바늘**:
+  - **시침·분침**: 흰색(**나이트: 크림슨 레드**) 굵은 아웃라인 + 가운데가 어둡게 비어 있는 **스켈레톤(hollow) 인레이** (`hand_hour.png` L=84px · `hand_minute.png` L=126px, 나이트 `hand_hour_night.png` · `hand_minute_night.png`) — 안쪽이 반투명 어두운 인레이라 아래 디지털 시간·위젯을 덜 가립니다.
+  - **초침**: 선명한 **오렌지 `#FF5A1F`** 얇은 바늘(2.6px) + 중앙 오렌지 허브 점 (`hand_second.png`, L=130px, `<Sweep frequency="SYNC_TO_DEVICE"/>` 스윕). 나이트 모드는 `hand_second_night.png` (크림슨 `#FF3B30`).
+- **디지털 시간**: 12시 아래 중앙(x=168, y=116, 144×48 / 중심 240,140)에 `HH:MM` (Bold **40px**). `[IS_24_HOUR_MODE]` 로 자동 분기 —
   24시간 모드 `HOUR_0_23_Z:MINUTE_Z`, 12시간 모드 `HOUR_1_12_Z:MINUTE_Z`.
 - **AOD (`AMBIENT`)**: 화면이 꺼져도
   - 디지털 `HH:MM` 은 그대로 표시,
-  - **저전력 얇은 아웃라인 시·분침**(`hand_hour_aod.png`, `hand_minute_aod.png`, `hands_ambient` 그룹)만 표시,
-  - **초침·베젤 눈금·강조 링·밑줄 장식은 모두 숨김** (`bezel_layer`, `decor_rings`, `hands_active` 그룹에 `<Variant mode="AMBIENT" target="alpha" value="0"/>`).
+  - **저전력 얇은 아웃라인 시·분침**(`hand_hour_aod.png`, `hand_minute_aod.png`, `hands_ambient` 그룹; 속은 투명한 2.6px 아웃라인)만 표시,
+  - **초침·베젤 링·강조 링·밑줄 장식은 모두 숨김** (`bezel_layer`, `decor_rings`, `hands_active` 그룹에 `<Variant mode="AMBIENT" target="alpha" value="0"/>`).
 
 ### 컴플리케이션 7개 슬롯
 
-| 슬롯 | 이름 (꾸미기 화면) | 위치·크기 (x, y, w×h) | 중심 | 지원 유형 | 비어 있을 때(EMPTY) |
-|---|---|---|---|---|---|
-| **slot 1** | 좌측 · 앱 바로가기 (버즈 등) | (115, 203) 74×74 | (152, 240) | SHORT_TEXT, RANGED_VALUE, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
-| **slot 2** | 중앙 하단 · 앱 바로가기 (스포티파이 등) | (203, 281) 74×74 | (240, 318) | SHORT_TEXT, RANGED_VALUE, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
-| **slot 3** | 우측 · 앱 바로가기 (카톡·네이버페이 등) | (291, 203) 74×74 | (328, 240) | SHORT_TEXT, RANGED_VALUE, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
-| **slot 4** | 좌상단 · 자유 설정 | (88, 88) 64×64 | (120, 120) | SHORT_TEXT, RANGED_VALUE, GOAL_PROGRESS, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
-| **slot 5** | 우상단 · 자유 설정 | (328, 88) 64×64 | (360, 120) | SHORT_TEXT, RANGED_VALUE, GOAL_PROGRESS, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
-| **slot 6** | 좌하단 · 자유 설정 | (88, 328) 64×64 | (120, 360) | SHORT_TEXT, RANGED_VALUE, GOAL_PROGRESS, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
-| **slot 7** | 우하단 · 자유 설정 | (328, 328) 64×64 | (360, 360) | SHORT_TEXT, RANGED_VALUE, GOAL_PROGRESS, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
+| 슬롯 | 이름 (꾸미기 화면) | 위치·크기 (x, y, w×h) | 중심 | 배치 규칙 | 지원 유형 | 비어 있을 때(EMPTY) |
+|---|---|---|---|---|---|---|
+| **slot 1** | 좌측 · 앱 바로가기 (버즈 등) | (107, 208) 64×64 | (139, 240), r=32 | 안쪽 다이얼 좌측(9시), 중심거리+반지름 **133 ≤ 134** | SHORT_TEXT, RANGED_VALUE, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
+| **slot 2** | 중앙 하단 · 앱 바로가기 (스포티파이 등) | (208, 309) 64×64 | (240, 341), r=32 | 안쪽 다이얼 중앙 하단(6시), **133 ≤ 134** | SHORT_TEXT, RANGED_VALUE, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
+| **slot 3** | 우측 · 앱 바로가기 (카톡·네이버페이 등) | (309, 208) 64×64 | (341, 240), r=32 | 안쪽 다이얼 우측(3시), **133 ≤ 134** | SHORT_TEXT, RANGED_VALUE, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
+| **slot 4** | 좌상단 · 자유 설정 | (68, 68) 58×58 | (97, 97), r=29 | 링 바깥 10시 코너: 내곽 **173.23 ≥ 170**, 외곽 **231.23 ≤ 232** | SHORT_TEXT, RANGED_VALUE, GOAL_PROGRESS, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
+| **slot 5** | 우상단 · 자유 설정 | (354, 68) 58×58 | (383, 97), r=29 | 링 바깥 2시 코너: 내곽 173.23 / 외곽 231.23 | SHORT_TEXT, RANGED_VALUE, GOAL_PROGRESS, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
+| **slot 6** | 좌하단 · 자유 설정 | (68, 354) 58×58 | (97, 383), r=29 | 링 바깥 8시 코너: 내곽 173.23 / 외곽 231.23 | SHORT_TEXT, RANGED_VALUE, GOAL_PROGRESS, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
+| **slot 7** | 우하단 · 자유 설정 | (354, 354) 58×58 | (383, 383), r=29 | 링 바깥 4시 코너: 내곽 173.23 / 외곽 231.23 | SHORT_TEXT, RANGED_VALUE, GOAL_PROGRESS, MONOCHROMATIC_IMAGE, SMALL_IMAGE, EMPTY | 빈 원형 플레이트 + 강조색 `+` |
 
-- **가운데 3개(좌·중앙 하단·우측)** 는 앱 바로가기/위젯용으로, 비어 있을 때는 깔끔한 빈 원형 플레이트와 `+` 만 표시합니다.
-- **바깥 코너 4개** 는 자유 설정용이며 `GOAL_PROGRESS`(걸음 목표 등)까지 지원합니다.
+- **가운데 3개(좌·중앙 하단·우측)** 는 앱 바로가기/위젯용으로, 두툼한 오렌지 링 안쪽(r<134)에 오밀조밀하게 들어가며, 비어 있을 때는 깔끔한 빈 원형 플레이트와 `+` 만 표시합니다.
+- **바깥 코너 4개** 는 두툼한 오렌지 링 **바깥쪽**(r 173~231) 4모서리에 배치되며 자유 설정용이고 `GOAL_PROGRESS`(걸음 목표 등)까지 지원합니다.
 - 각 유형별 렌더링: `RANGED_VALUE`·`GOAL_PROGRESS` 는 원형 게이지 호 + 값, `SHORT_TEXT` 는 아이콘/제목/본문 조합, `MONOCHROMATIC_IMAGE` 는 강조색 틴트 아이콘, `SMALL_IMAGE` 는 작은 이미지.
 
 ---
@@ -107,14 +115,15 @@ wayfinder-wff/
         ├── AndroidManifest.xml          ← hasCode="false", WFF format.version=2
         └── res/
             ├── xml/watch_face_info.xml  ← Preview / Editable / MultipleInstancesAllowed
-            ├── raw/watchface.xml        ← 시계판 본체 (WFF 레이아웃, 2,633 요소)
+            ├── raw/watchface.xml        ← 시계판 본체 (WFF 레이아웃)
             ├── drawable/
             │   ├── preview.png            ← 480×480 미리보기 (4배 슈퍼샘플링)
-            │   ├── bezel_ring.png         ← 주간 베젤 (흰 눈금 + 오렌지 마커, 순수 #000000 배경)
-            │   ├── bezel_ring_night.png   ← 나이트 베젤 (크림슨 레드)
-            │   ├── hand_hour.png · hand_minute.png · hand_second.png
-            │   ├── hand_hour_night.png · hand_minute_night.png
-            │   └── hand_hour_aod.png · hand_minute_aod.png
+            │   ├── bezel_ring.png         ← 주간 베젤 (r 138~168 두툼한 오렌지 나침반 링 + 180눈금 + 방위 숫자 + 삼각형)
+            │   ├── bezel_ring_night.png   ← 나이트 베젤 (동일 형상 크림슨 레드)
+            │   ├── hand_hour.png · hand_minute.png      ← 주간 스켈레톤(흰 아웃라인 + 어두운 인레이)
+            │   ├── hand_second.png                      ← 주간 초침 (오렌지 #FF5A1F)
+            │   ├── hand_hour_night.png · hand_minute_night.png · hand_second_night.png  ← 나이트 (크림슨)
+            │   └── hand_hour_aod.png · hand_minute_aod.png  ← AOD 얇은 아웃라인
             └── values/strings.xml       ← 시계판 이름·설정·슬롯 이름 (한국어)
 ```
 
@@ -201,42 +210,46 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ---
 
-## 6. 검증 결과
+## 6. 검증 결과 (v2)
 
-프로젝트 생성 시 `verify_wayfinder.py` 로 자동 검증했고 모두 통과했습니다.
+프로젝트 생성 시 `verify_wayfinder.py` 로 자동 검증했고 모두 통과했습니다(`Errors: none`, exit 0).
 
 | 검증 | 결과 |
 |---|---|
-| `xml.etree.ElementTree` 파싱: `AndroidManifest.xml`(6) · `watch_face_info.xml`(4) · `strings.xml`(15) · `watchface.xml`(2,633 요소) | 4/4 OK |
+| `xml.etree.ElementTree` 파싱: `AndroidManifest.xml`(6) · `watch_face_info.xml`(4) · `strings.xml`(15) · `watchface.xml`(2,627 요소) | 4/4 OK |
 | Google 공식 WFF v2 XSD(`google/watchface` `documents/2/watchface.xsd`, XML Schema 1.1) 검증 | **VALID** |
 | XSD 음성 테스트 5종(잘못된 컴플리케이션 유형 · 미존재 Compare 참조 · Condition 내 중복 Expression 이름 · 잘못된 색 리터럴 · 필수 slotId 누락) | 5/5 거부 확인 |
-| ComplicationSlot 7개: `중심거리 + 반지름 ≤ 218px` (계획 안전 반경) 및 `≤ 222px` | 7/7 통과 |
-| 슬롯 21쌍 상호 거리 `> 두 반지름의 합` (겹침 없음) | 21/21 통과 (최소 간격 43.59px: slot 1↔2) |
-| 슬롯 외곽(최대 201.71px) < 강조 링 내곽(205.5px) · < 베젤 링 시작(212.5px) | 통과 (여유 3.79px / 10.79px) |
-| 허브 링 외곽(37px) < 가장 가까운 슬롯 내곽(41px) | 통과 (여유 4px) |
-| 디지털 시간 박스(160,124,160×56) ↔ 코너 슬롯 4·5 | 간격 8.20px (겹침 없음) |
-| Condition 82개: 모든 `Compare` 가 정의된 `Expression` 참조 · Condition 내 중복 이름 0 | 통과 |
-| 이름 있는 요소 318개 중복 없음 · Template 206개 자리표시자/`Parameter` 수 일치 | 통과 |
+| **안쪽 다이얼 3개 슬롯(slot 1~3)**: 반지름 32px(29~32 범위) · `중심거리+반지름 = 133.00 ≤ 134px` | 3/3 통과 |
+| **바깥 코너 4개 슬롯(slot 4~7)**: `내곽 173.23 ≥ 170px` · `외곽 231.23 ≤ 232px` · 화면 원 240px 안 | 4/4 통과 |
+| 슬롯 21쌍 상호 거리 `> 두 반지름의 합` (겹침 없음, 최소 간격 78.84px: slot 1↔2) | 21/21 통과 |
+| 베젤 반경 대역: 본체 `r 137.89~168.08` (삼각형 마커만 r 176.66까지) · 두툼한 링 두께 **8.5px** (138.5~146) · 연속성 1.0 | 통과 |
+| 미세 눈금: 2° 간격 **180개** 배치, r=164 원주 샘플링에서 **177개** 런 검출(≥120 요구 충족) · 프레임 헤어라인 r=167.4 (1.0) | 통과 |
+| 베젤 ↔ 슬롯 이격: 베젤 픽셀과 가장 가까운 슬롯(1) 간 **5.50px** 여유 (겹침 0) | 통과 |
+| 베젤 배경 순수 `#000000`(모서리·중앙·내부 10점) · 주간 오렌지 비율 0.567 / 흰색 방위 숫자 0.035 · 나이트 적색 우세 0.75 (평균 RGB 187.6, 48.9, 40.7) | 통과 |
+| 디지털 `HH:MM`: 중심(240,140) Bold 40px, 글리프 박스 116×31.2px → 최외곽 반경 **129.33 ≤ 136** (다이얼 내부), 슬롯과 겹침 0 | 통과 |
+| 안쪽 다이얼 헤어라인 링 r=136(135.25~136.75) ↔ 슬롯 외곽 133 (여유 2.25px) | 통과 |
+| 스켈레톤 시·분침: 백색(나이트 크림슨) 아웃라인 ≥500px + 블레이드 중심 픽셡 RGBA `[0,0,0,110]` (나이트 `[29,4,2,120]`) 어두운 반투명 hollow 인레이 | 통과 |
+| 초침: `hand_second.png` 허브 `[255,90,31]` `#FF5A1F` · `hand_second_night.png` `[255,59,48]` `#FF3B30` · 바늘 두께 r=60에서 2px · 최대 반경 132.02 ≤ 134 | 통과 |
+| AOD 시·분침: 속 투명(alpha 0) 2.6px 아웃라인만, 최대 반경 81.01 / 121.0, 12시 방향·피벗 불투명 | 통과 |
+| Condition 82개: 모든 `Compare` 가 정의된 `Expression` 참조 · Condition 내 중복 이름 0 · 이름 있는 요소 316개 중복 없음 · Template 206개 자리표시자/`Parameter` 수 일치 | 통과 |
 | 슬롯 `supportedTypes` 와 `<Complication type>` 블록 일치 (7개 슬롯) | 통과 |
-| `strings.xml` 참조(13개) 누락 0 · 드로어블 10개 참조 모두 존재, 480×480 | 통과 |
-| 베젤 배경 순수 `#000000`(모서리·중앙·내부 확인) · 주간 오렌지 비율 0.284 · 나이트 적색 우세 0.575 (평균 RGB 140.7, 32.7, 26.4) | 통과 |
-| 손목침 PNG: 중심(240,240) 피벗 불투명, 12시 방향 연장 | 통과 |
+| `strings.xml` 참조(13개) 누락 0 · 드로어블 11개 참조 모두 존재, 480×480 | 통과 |
 | 나이트 모드 분기 44개 · `accent_color` 4옵션(`#FF5A1F/#FF3B30/#00D2FF/#D1D5DB`, 기본 0) · `night_mode` 기본 FALSE | 통과 |
-| AOD: `bezel_layer`·`decor_rings`·`hands_active` AMBIENT alpha 0, `hands_ambient`(AMBIENT alpha 255)에 시·분침 2개(초침 없음) | 통과 |
-| 활성 `AnalogClock` 2개(주간/나이트): 시·분·초침 + `Sweep` · 디지털 시간 24h/12h × 주간/나이트 4분기 | 통과 |
-| `hasCode="false"` · `format.version=2` · `watch_face_info`(Preview/Editable/MultipleInstancesAllowed) · Gradle 8.9 wrapper · `.github/workflows/build.yml`(assembleDebug + upload-artifact) | 통과 |
+| AOD: `bezel_layer`·`decor_rings`·`hands_active` AMBIENT alpha 0, `digital_time` 유지, `hands_ambient`(AMBIENT alpha 255)에 AOD 시·분침 2개(초침 없음) | 통과 |
+| 활성 `AnalogClock` 2개(주간/나이트): 주간 `hand_hour/minute/second`, 나이트 `hand_*_night` + `Sweep` · 디지털 시간 24h/12h × 주간/나이트 4분기 | 통과 |
+| `hasCode="false"` · `format.version=2` · publisher `wayfinder-ultra-black-wff-2.0` · versionCode 2 / versionName 2.0 · `watch_face_info`(Preview/Editable/MultipleInstancesAllowed) · Gradle 8.9 wrapper · `.github/workflows/build.yml` | 통과 |
 
-슬롯 기하 (안전 반경 218px 기준):
+슬롯 기하 (v2 — 안쪽 다이얼 r≤134 / 바깥 코너 170≤r≤232):
 
-| 슬롯 | 중심 | 중심 거리 | 반지름 | 외곽(거리+반지름) | 판정 |
-|---|---|---|---|---|---|
-| 1 좌측 `slot_left` (115,203,74×74) | (152, 240) | 88.00 | 37.00 | **125.00** | ✅ |
-| 2 중앙 하단 `slot_center_low` (203,281,74×74) | (240, 318) | 78.00 | 37.00 | **115.00** | ✅ |
-| 3 우측 `slot_right` (291,203,74×74) | (328, 240) | 88.00 | 37.00 | **125.00** | ✅ |
-| 4 좌상단 `slot_top_left` (88,88,64×64) | (120, 120) | 169.71 | 32.00 | **201.71** | ✅ |
-| 5 우상단 `slot_top_right` (328,88,64×64) | (360, 120) | 169.71 | 32.00 | **201.71** | ✅ |
-| 6 좌하단 `slot_bottom_left` (88,328,64×64) | (120, 360) | 169.71 | 32.00 | **201.71** | ✅ |
-| 7 우하단 `slot_bottom_right` (328,328,64×64) | (360, 360) | 169.71 | 32.00 | **201.71** | ✅ |
+| 슬롯 | 좌표(x,y) 크기 | 중심 | 중심 거리 | 반지름 | 내곽 | 외곽(거리+반지름) | 판정 |
+|---|---|---|---|---|---|---|---|
+| 1 좌측 `slot_left` (버즈) | (107,208) 64×64 | (139, 240) | 101.00 | 32.00 | 69.00 | **133.00** ≤ 134 | ✅ |
+| 2 중앙 하단 `slot_center_low` (스포티파이) | (208,309) 64×64 | (240, 341) | 101.00 | 32.00 | 69.00 | **133.00** ≤ 134 | ✅ |
+| 3 우측 `slot_right` (카톡·네이버페이) | (309,208) 64×64 | (341, 240) | 101.00 | 32.00 | 69.00 | **133.00** ≤ 134 | ✅ |
+| 4 좌상단 `slot_top_left` (10시) | (68,68) 58×58 | (97, 97) | 202.23 | 29.00 | **173.23** ≥ 170 | **231.23** ≤ 232 | ✅ |
+| 5 우상단 `slot_top_right` (2시) | (354,68) 58×58 | (383, 97) | 202.23 | 29.00 | **173.23** ≥ 170 | **231.23** ≤ 232 | ✅ |
+| 6 좌하단 `slot_bottom_left` (8시) | (68,354) 58×58 | (97, 383) | 202.23 | 29.00 | **173.23** ≥ 170 | **231.23** ≤ 232 | ✅ |
+| 7 우하단 `slot_bottom_right` (4시) | (354,354) 58×58 | (383, 383) | 202.23 | 29.00 | **173.23** ≥ 170 | **231.23** ≤ 232 | ✅ |
 
 ---
 
@@ -256,7 +269,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ## 8. 커스터마이즈 팁
 
 - 강조 색 변경: `watchface.xml` 의 `<ColorConfiguration id="accent_color">` `colors` 값 수정
-- 나이트 모드 색 변경: `gen_wayfinder_xml.py` 의 `NIGHT` 팔레트(`#FFFF3B30`, `#FFD92B22`) 및 `bezel_ring_night.png` 재생성
-- 슬롯 위치 변경: `<ComplicationSlot … x y width height>` 수정 (안전 반경 218px 유지)
+- 나이트 모드 색 변경: `gen_wayfinder_xml.py` 의 `NIGHT` 팔레트(`#FFFF3B30`, `#FFD92B22`) 와 `gen_wayfinder_images.py` 의 `RED`/`RED_SOFT`/`INLAY_NIGHT` 재생성
+- 슬롯 위치 변경: `<ComplicationSlot … x y width height>` 수정 (안쪽 3개는 `중심거리+반지름 ≤ 134px`, 바깥 4모서리는 `내곽 ≥ 170px & 외곽 ≤ 232px` 유지)
+- 베젤 디자인 변경: `gen_wayfinder_images.py` 의 `BEZEL_*` 상수(링 138.5~146, 숫자 r=151.8, 눈금 156~167.4, 2° 간격 180개, 삼각형 164.5~176) 후 재생성
 - 이미지 교체: `res/drawable/` 의 베젤·침 PNG (480×480, 손목침은 중심 240,240 피벗·12시 방향)
 - 재생성 스크립트(개발용): `gen_wayfinder_images.py` → `gen_wayfinder_xml.py` → `verify_wayfinder.py`

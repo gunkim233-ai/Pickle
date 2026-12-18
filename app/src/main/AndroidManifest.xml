@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+
+    <!--
+        Watch Face Format (WFF) watch faces are resource-only APKs:
+        no Java/Kotlin code is allowed, so android:hasCode MUST be "false".
+        The system discovers the watch face through the WFF format property below.
+    -->
+    <application
+        android:label="@string/watch_face_name"
+        android:hasCode="false">
+
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="true" />
+
+        <!--
+            Watch Face Format version.
+            2 = Wear OS 5 (API 34)+ -> required for the GOAL_PROGRESS complication type
+                and the WEATHER.* data sources used by this watch face.
+        -->
+        <property
+            android:name="com.google.wear.watchface.format.version"
+            android:value="2" />
+
+        <property
+            android:name="com.google.wear.watchface.format.publisher"
+            android:value="wayfinder-ultra-black-wff-1.0" />
+    </application>
+</manifest>

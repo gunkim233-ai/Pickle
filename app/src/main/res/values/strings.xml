@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Wayfinder Ultra Black</string>
+
+    <!-- 사용자 설정: 강조 색상 -->
+    <string name="accent_color_label">강조 색상</string>
+    <string name="accent_ultra_orange">울트라 오렌지</string>
+    <string name="accent_night_red">나이트 레드</string>
+    <string name="accent_electric_cyan">일렉트릭 시안</string>
+    <string name="accent_titanium_silver">티타늄 실버</string>
+
+    <!-- 사용자 설정: 저조도 나이트 모드 -->
+    <string name="night_mode_label">저조도 나이트 모드 (크림슨 레드)</string>
+
+    <!-- 컴플리케이션 슬롯 이름 (꾸미기 화면에 표시) -->
+    <string name="slot_left_label">좌측 · 앱 바로가기 (버즈 등)</string>
+    <string name="slot_center_low_label">중앙 하단 · 앱 바로가기 (스포티파이 등)</string>
+    <string name="slot_right_label">우측 · 앱 바로가기 (카톡·네이버페이 등)</string>
+    <string name="slot_top_left_label">좌상단 · 자유 설정</string>
+    <string name="slot_top_right_label">우상단 · 자유 설정</string>
+    <string name="slot_bottom_left_label">좌하단 · 자유 설정</string>
+    <string name="slot_bottom_right_label">우하단 · 자유 설정</string>
+</resources>

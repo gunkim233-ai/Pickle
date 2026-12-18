@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFaceInfo>
+    <!-- 워치 페이스 목록에 보이는 미리보기 이미지 -->
+    <Preview value="@drawable/preview" />
+
+    <!-- 사용자가 편집(꾸미기) 화면에서 컴플리케이션·강조 색·나이트 모드를 바꿀 수 있음 -->
+    <Editable value="true" />
+
+    <!-- 같은 워치 페이스를 여러 즐겨찾기로 추가할 수 있음 -->
+    <MultipleInstancesAllowed value="true" />
+</WatchFaceInfo>
